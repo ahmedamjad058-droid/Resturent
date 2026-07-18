@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup: title, character set, and mobile scaling -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Spice Garden — modern restaurant for fine dining, fresh food, and warm hospitality." />
+  <title>Spice Garden | Fine Dining Restaurant</title>
+
+  <!-- Google Fonts: heading + body (change these in CSS if you want new fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- External CSS file (design and layout) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <!-- Fixed top menu: logo + links. On mobile, hamburger button opens the menu. -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <!-- Brand name — change "Spice Garden" to your restaurant name -->
+      <a href="#home" class="logo">Spice <span>Garden</span></a>
+
+      <!-- Navigation links (each href points to a section id) -->
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Hamburger icon for mobile (JavaScript toggles the menu) -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO SECTION ========== -->
+    <!-- Full-bleed background image + restaurant name + short intro + CTA buttons -->
+    <section class="hero" id="home">
+      <!-- Dark overlay so white text stays readable over the photo -->
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <p class="hero-eyebrow">Fine Dining Experience</p>
+        <h1 class="hero-title">Spice Garden</h1>
+        <p class="hero-text">
+          Fresh ingredients, chef-crafted dishes, and a warm atmosphere —
+          made for unforgettable evenings.
+        </p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">View Menu</a>
+          <a href="#contact" class="btn btn-outline">Book a Table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT US ========== -->
+    <section class="about section" id="about">
+      <div class="container about-grid">
+        <!-- Left: image (change the URL in CSS or replace with your own photo) -->
+        <div class="about-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+            alt="Elegant restaurant dining table with plated dishes"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Right: text content — edit headings and paragraphs to match your story -->
+        <div class="about-content reveal">
+          <p class="section-label">About Us</p>
+          <h2 class="section-title">A Place Where Flavor Meets Elegance</h2>
+          <p>
+            Welcome to Spice Garden. We cook with seasonal produce, classic
+            techniques, and a passion for hospitality. Every plate is prepared
+            to feel special — whether you visit for a quiet lunch or a
+            celebration dinner.
+          </p>
+          <p>
+            Our chefs blend modern presentation with familiar comfort, so
+            every guest leaves with a memorable taste of home and luxury.
+          </p>
+          <ul class="about-features">
+            <li>Farm-fresh ingredients daily</li>
+            <li>Private dining &amp; events</li>
+            <li>Open kitchen experience</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOD MENU ========== -->
+    <!-- Menu cards: edit name, description, and price inside each .menu-card -->
+    <section class="menu section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Our Menu</p>
+          <h2 class="section-title">Signature Dishes</h2>
+          <p class="section-desc">Handpicked favourites from our kitchen.</p>
+        </div>
+
+        <!-- Filter buttons (JavaScript shows/hides cards by category) -->
+        <div class="menu-filters" role="tablist" aria-label="Menu categories">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="starters">Starters</button>
+          <button class="filter-btn" data-filter="mains">Mains</button>
+          <button class="filter-btn" data-filter="desserts">Desserts</button>
+        </div>
+
+        <div class="menu-grid">
+          <!-- Card 1: Starter — change image src, title, text, and price -->
+          <article class="menu-card reveal" data-category="starters">
+            <div class="menu-card-image">
+              <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=600&q=80" alt="Tomato bruschetta" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3>Garden Bruschetta</h3>
+                <span class="price">$9</span>
+              </div>
+              <p>Toasted sourdough, ripe tomatoes, basil, and olive oil.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Starter -->
+          <article class="menu-card reveal" data-category="starters">
+            <div class="menu-card-image">
+              <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80" alt="Soup bowl" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3>Roasted Tomato Soup</h3>
+                <span class="price">$8</span>
+              </div>
+              <p>Silky soup with cream swirl and fresh herbs.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Main -->
+          <article class="menu-card reveal" data-category="mains">
+            <div class="menu-card-image">
+              <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=80" alt="Grilled steak" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3>Herb Grilled Steak</h3>
+                <span class="price">$28</span>
+              </div>
+              <p>Charred steak with garlic butter and seasonal vegetables.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Main -->
+          <article class="menu-card reveal" data-category="mains">
+            <div class="menu-card-image">
+              <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80" alt="Pasta dish" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3>Truffle Mushroom Pasta</h3>
+                <span class="price">$22</span>
+              </div>
+              <p>Creamy fettuccine with wild mushrooms and truffle oil.</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Dessert -->
+          <article class="menu-card reveal" data-category="desserts">
+            <div class="menu-card-image">
+              <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80" alt="Chocolate dessert" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3>Dark Chocolate Mousse</h3>
+                <span class="price">$11</span>
+              </div>
+              <p>Rich mousse with cocoa dust and berry coulis.</p>
+            </div>
+          </article>
+
+          <!-- Card 6: Dessert -->
+          <article class="menu-card reveal" data-category="desserts">
+            <div class="menu-card-image">
+              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" alt="Cheesecake" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3>Vanilla Cheesecake</h3>
+                <span class="price">$10</span>
+              </div>
+              <p>Silky cheesecake with caramel drizzle and crushed nuts.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== GALLERY ========== -->
+    <!-- Change each img src to your own restaurant photos -->
+    <section class="gallery section" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Gallery</p>
+          <h2 class="section-title">Moments From Our Table</h2>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=80" alt="Restaurant interior" loading="lazy" />
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=80" alt="Plated dish" loading="lazy" />
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=700&q=80" alt="Chef preparing food" loading="lazy" />
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=700&q=80" alt="Dining ambience" loading="lazy" />
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=80" alt="Fresh salad" loading="lazy" />
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=700&q=80" alt="Dessert presentation" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CUSTOMER REVIEWS ========== -->
+    <!-- Edit customer name, role, and review text inside each .review-card -->
+    <section class="reviews section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Testimonials</p>
+          <h2 class="section-title">What Our Guests Say</h2>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">
+              “Absolutely wonderful. The steak was perfect and the staff made
+              our anniversary feel special.”
+            </p>
+            <div class="reviewer">
+              <strong>Ayesha Khan</strong>
+              <span>Food Blogger</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">
+              “Beautiful ambience and excellent pasta. Spice Garden is now our
+              favourite weekend spot.”
+            </p>
+            <div class="reviewer">
+              <strong>Omar Farooq</strong>
+              <span>Regular Guest</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">
+              “From booking to dessert, everything was smooth. Highly recommend
+              the chocolate mousse!”
+            </p>
+            <div class="reviewer">
+              <strong>Sara Malik</strong>
+              <span>Local Guide</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT + MAP ========== -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Reserve Your Table</h2>
+          <p class="section-desc">Send a message or visit us — we would love to host you.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact form: JavaScript shows a thank-you message on submit -->
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <div class="form-row">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@email.com" required />
+            </div>
+            <div class="form-row">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+92 300 1234567" />
+            </div>
+            <div class="form-row">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Date, time, guests..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <!-- Success message (hidden until form is submitted) -->
+            <p class="form-success" id="form-success" hidden>Thank you! We will contact you soon.</p>
+          </form>
+
+          <!-- Info + Google Maps placeholder -->
+          <div class="contact-side reveal">
+            <div class="contact-info">
+              <h3>Visit Us</h3>
+              <!-- Change address, phone, hours to your real details -->
+              <p><strong>Address:</strong> 123 Culinary Street, Karachi</p>
+              <p><strong>Phone:</strong> <a href="tel:+923001234567">+92 300 1234567</a></p>
+              <p><strong>Email:</strong> <a href="mailto:hello@spicegarden.com">hello@spicegarden.com</a></p>
+              <p><strong>Hours:</strong> Mon–Sun · 11:00 AM – 11:00 PM</p>
+            </div>
+
+            <!--
+              Google Maps placeholder:
+              Replace the iframe src with your embed link from Google Maps
+              (Share → Embed a map → copy HTML).
+            -->
+            <div class="map-placeholder" aria-label="Map location">
+              <iframe
+                title="Restaurant location map"
+                src="https://maps.google.com/maps?q=Karachi&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">Spice <span>Garden</span></a>
+        <p>Modern dining with heartfelt hospitality.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <!-- Social media: change href="#" to your real profile URLs -->
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook" class="social-link">Facebook</a>
+          <a href="#" aria-label="Instagram" class="social-link">Instagram</a>
+          <a href="#" aria-label="Twitter" class="social-link">Twitter</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Spice Garden. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========== FLOATING WHATSAPP BUTTON ========== -->
+  <!-- Change the phone number after "wa.me/" to your WhatsApp number (country code, no +) -->
+  <a
+    href="https://wa.me/923001234567?text=Hello%20Spice%20Garden%2C%20I%20would%20like%20to%20book%20a%20table."
+    class="whatsapp-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+  >
+    <!-- Simple SVG WhatsApp icon -->
+    <svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28">
+      <path fill="currentColor" d="M16.1 3C9.4 3 4 8.4 4 15.1c0 2.1.6 4.1 1.6 5.9L4 29l8.2-1.6c1.7.9 3.6 1.4 5.5 1.4 6.7 0 12.1-5.4 12.1-12.1S22.8 3 16.1 3zm0 22.1c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-4.8.9.9-4.7-.2-.4c-.9-1.5-1.4-3.3-1.4-5.1 0-5.6 4.5-10.1 10.1-10.1S26.2 9.5 26.2 15.1 21.7 25.1 16.1 25.1zm5.6-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1-.3.2-.6.1c-.3-.2-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.7.7 2.4.8 3.3.7.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/>
+    </svg>
+  </a>
+
+  <!-- External JavaScript file (menu, filters, form, animations) -->
+  <script src="script.js"></script>
+</body>
+</html>
