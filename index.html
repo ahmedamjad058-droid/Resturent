@@ -3,8 +3,17 @@
 <head>
   <!-- Basic page setup: title, character set, and mobile scaling -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    viewport-fit=cover = iPhone notch / home indicator safe areas (Safari)
+    Do NOT disable user zoom (accessibility + iOS best practice)
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="Spice Garden — modern restaurant for fine dining, fresh food, and warm hospitality." />
+  <meta name="theme-color" content="#1c1917" />
+  <!-- iOS Safari / home-screen friendly meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=yes" />
   <title>Spice Garden | Fine Dining Restaurant</title>
 
   <!-- Google Fonts: heading + body (change these in CSS if you want new fonts) -->
@@ -71,8 +80,14 @@
         <div class="about-image reveal">
           <img
             src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+            srcset="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=480&q=75 480w,
+                    https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80 800w"
+            sizes="(max-width: 900px) 100vw, 50vw"
+            width="800"
+            height="1000"
             alt="Elegant restaurant dining table with plated dishes"
             loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -121,7 +136,7 @@
           <!-- Card 1: Starter — change image src, title, text, and price -->
           <article class="menu-card reveal" data-category="starters">
             <div class="menu-card-image">
-              <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=600&q=80" alt="Tomato bruschetta" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=600&q=80" srcset="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=400&q=75 400w, https://images.unsplash.com/photo-1541014741259-de529411b96a?w=600&q=80 600w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="600" height="412" alt="Tomato bruschetta" loading="lazy" decoding="async" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-top">
@@ -135,7 +150,7 @@
           <!-- Card 2: Starter -->
           <article class="menu-card reveal" data-category="starters">
             <div class="menu-card-image">
-              <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80" alt="Soup bowl" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80" srcset="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=75 400w, https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80 600w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="600" height="412" alt="Soup bowl" loading="lazy" decoding="async" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-top">
@@ -149,7 +164,7 @@
           <!-- Card 3: Main -->
           <article class="menu-card reveal" data-category="mains">
             <div class="menu-card-image">
-              <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=80" alt="Grilled steak" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=80" srcset="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=75 400w, https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=80 600w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="600" height="412" alt="Grilled steak" loading="lazy" decoding="async" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-top">
@@ -163,7 +178,7 @@
           <!-- Card 4: Main -->
           <article class="menu-card reveal" data-category="mains">
             <div class="menu-card-image">
-              <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80" alt="Pasta dish" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80" srcset="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&q=75 400w, https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80 600w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="600" height="412" alt="Pasta dish" loading="lazy" decoding="async" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-top">
@@ -177,7 +192,7 @@
           <!-- Card 5: Dessert -->
           <article class="menu-card reveal" data-category="desserts">
             <div class="menu-card-image">
-              <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80" alt="Chocolate dessert" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80" srcset="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&q=75 400w, https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80 600w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="600" height="412" alt="Chocolate dessert" loading="lazy" decoding="async" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-top">
@@ -191,7 +206,7 @@
           <!-- Card 6: Dessert -->
           <article class="menu-card reveal" data-category="desserts">
             <div class="menu-card-image">
-              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" alt="Cheesecake" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" srcset="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=75 400w, https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80 600w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="600" height="412" alt="Cheesecake" loading="lazy" decoding="async" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-top">
@@ -215,22 +230,22 @@
         </div>
         <div class="gallery-grid">
           <figure class="gallery-item reveal">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=80" alt="Restaurant interior" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=80" srcset="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=75 400w, https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=80 700w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="700" height="700" alt="Restaurant interior" loading="lazy" decoding="async" />
           </figure>
           <figure class="gallery-item reveal">
-            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=80" alt="Plated dish" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=80" srcset="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&q=75 400w, https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=80 700w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="700" height="700" alt="Plated dish" loading="lazy" decoding="async" />
           </figure>
           <figure class="gallery-item reveal">
-            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=700&q=80" alt="Chef preparing food" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=700&q=80" srcset="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=75 400w, https://images.unsplash.com/photo-1551218808-94e220e084d2?w=700&q=80 700w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="700" height="700" alt="Chef preparing food" loading="lazy" decoding="async" />
           </figure>
           <figure class="gallery-item reveal">
-            <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=700&q=80" alt="Dining ambience" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=700&q=80" srcset="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=400&q=75 400w, https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=700&q=80 700w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="700" height="700" alt="Dining ambience" loading="lazy" decoding="async" />
           </figure>
           <figure class="gallery-item reveal">
-            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=80" alt="Fresh salad" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=80" srcset="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=75 400w, https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=80 700w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="700" height="700" alt="Fresh salad" loading="lazy" decoding="async" />
           </figure>
           <figure class="gallery-item reveal">
-            <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=700&q=80" alt="Dessert presentation" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=700&q=80" srcset="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=400&q=75 400w, https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=700&q=80 700w" sizes="(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw" width="700" height="700" alt="Dessert presentation" loading="lazy" decoding="async" />
           </figure>
         </div>
       </div>
@@ -298,19 +313,19 @@
           <form class="contact-form reveal" id="contact-form" novalidate>
             <div class="form-row">
               <label for="name">Full Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required />
+              <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" enterkeyhint="next" required />
             </div>
             <div class="form-row">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@email.com" required />
+              <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" enterkeyhint="next" required />
             </div>
             <div class="form-row">
               <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="phone" placeholder="+92 300 1234567" />
+              <input type="tel" id="phone" name="phone" placeholder="+92 300 1234567" autocomplete="tel" inputmode="tel" enterkeyhint="next" />
             </div>
             <div class="form-row">
               <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" placeholder="Date, time, guests..." required></textarea>
+              <textarea id="message" name="message" rows="5" placeholder="Date, time, guests..." enterkeyhint="send" required></textarea>
             </div>
             <button type="submit" class="btn btn-primary">Send Message</button>
             <!-- Success message (hidden until form is submitted) -->
